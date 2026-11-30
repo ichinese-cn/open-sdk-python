@@ -97,8 +97,9 @@ class Client(Operations):
         transport: Optional[Transport] = None,
         refresh_before_seconds: float = 300,
         user_agent: Optional[str] = None,
+        _explicit_token_only: bool = False,
     ) -> None:
-        if not app_id or not app_secret:
+        if not _explicit_token_only and (not app_id or not app_secret):
             raise TypeError("app_id and app_secret are required")
         self.app_id = app_id
         self._app_secret = app_secret
