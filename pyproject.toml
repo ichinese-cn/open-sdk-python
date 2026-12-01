@@ -34,5 +34,9 @@ path = "src/ichinese_open/_meta.py"
 [tool.hatch.build.targets.wheel]
 packages = ["src/ichinese_open"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"examples/xiaoyu_text.py" = "src/ichinese_open/examples/xiaoyu_text.py"
+"examples/xiaoyu_voice.py" = "src/ichinese_open/examples/xiaoyu_voice.py"
+
 [tool.hatch.build.targets.sdist]
 include = ["src/ichinese_open", "tests", "examples", "README.md", "LICENSE"]

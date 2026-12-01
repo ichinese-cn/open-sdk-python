@@ -1,6 +1,6 @@
 # ichinese-open-sdk (Python)
 
-> **Prerelease 1.0.0-rc.10.** 这是预发布版，开放平台还没有正式开放，SDK 的默认地址可能连不上。This is a prerelease: the open platform is not open to the public yet, so the SDK's default address may not answer.
+> **Prerelease 1.0.0-rc.11.** 这是预发布版，开放平台还没有正式开放，SDK 的默认地址可能连不上。This is a prerelease: the open platform is not open to the public yet, so the SDK's default address may not answer.
 
 开放平台的 Python 服务端 SDK：开放接口（`/open-apis/v1`）的每个接口都是一个方法（由契约生成），另外帮你取应用令牌和机构令牌并在过期前续期、限流和服务端错误时退避重试、翻页、给出带类型的错误、在后端换网页免登码，以及事件推送的验签和解密。只用标准库，没有必需依赖。
 
@@ -17,6 +17,26 @@ pip install ichinese-open-sdk
 # decrypting encrypted event pushes needs the optional "cryptography" package:
 pip install "ichinese-open-sdk[crypto]"
 ```
+
+## 小语 API / Xiaoyu API
+
+**API Key 请联系语合中心官方获取。 Contact CLEC through its official channels for an API Key.**
+Set `XIAOYU_API_KEY` on your backend. Text uses the official OpenAI and Anthropic SDKs.
+The voice example sends a recording over WebSocket and saves the spoken answer.
+
+```sh
+pip install openai anthropic 'websockets>=13'
+python -m ichinese_open.examples.xiaoyu_text responses '请解释把字句。' --stream
+python -m ichinese_open.examples.xiaoyu_text chat '请给一个例句。'
+python -m ichinese_open.examples.xiaoyu_text anthropic '请给一个例句。' --stream
+# prompt.wav: mono 16 kHz signed 16-bit PCM with a short spoken prompt.
+python -m ichinese_open.examples.xiaoyu_voice prompt.wav reply.wav
+```
+
+In a source checkout, the same scripts are available at
+[`examples/xiaoyu_text.py`](examples/xiaoyu_text.py) and [`examples/xiaoyu_voice.py`](examples/xiaoyu_voice.py).
+See the [Xiaoyu API integration guide](https://open.ichinese.cn/zh-CN/guides/xiaoyu) for authentication,
+streaming events, evaluation output, and the full call lifecycle.
 
 ## Quick start
 
