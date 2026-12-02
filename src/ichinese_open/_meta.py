@@ -3,7 +3,7 @@
 from typing import Dict, List, Tuple
 
 #: The SDK's version (it follows the open API's).
-VERSION = "1.0.0-rc.11"
+VERSION = "1.0.0-rc.12"
 __version__ = VERSION
 #: The open API's address from the release configuration (sdks/release.json); ``base_url`` overrides it.
 DEFAULT_BASE_URL = "https://open.ichinese.cn"
@@ -50,6 +50,8 @@ SCOPES: List[str] = [
     "me:learning:readonly",
     "me:words:readonly",
     "me:words",
+    "me:organizations:readonly",
+    "me:teacher:certification:readonly",
     "insights:readonly",
 ]
 
@@ -207,6 +209,8 @@ OPERATION_TOKENS: Dict[str, Tuple[str, ...]] = {
     "list_gray_avatar_frames": ("app",),
     "assign_gray_avatar_frame": ("app",),
     "get_gray_community_post_counts": ("app",),
+    "list_gray_my_organizations": ("user",),
+    "get_gray_my_teacher_certification": ("user",),
 }
 
 SCOPE_OPENID = "openid"
@@ -248,4 +252,6 @@ SCOPE_ME_SCHEDULE_READONLY = "me:schedule:readonly"
 SCOPE_ME_LEARNING_READONLY = "me:learning:readonly"
 SCOPE_ME_WORDS_READONLY = "me:words:readonly"
 SCOPE_ME_WORDS = "me:words"
+SCOPE_ME_ORGANIZATIONS_READONLY = "me:organizations:readonly"
+SCOPE_ME_TEACHER_CERTIFICATION_READONLY = "me:teacher:certification:readonly"
 SCOPE_INSIGHTS_READONLY = "insights:readonly"

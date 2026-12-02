@@ -671,3 +671,21 @@ class Operations:
         ``GET /gray/community/post-counts; app token``
         """
         return self._call("getGrayCommunityPostCounts", "GET", "/gray/community/post-counts", {}, query, None, ("app",), tenant_key=tenant_key, user_access_token=user_access_token, access_token=access_token, headers=headers)
+
+    def list_gray_my_organizations(self, query: Optional[Dict[str, Any]] = None, *, tenant_key: Optional[str] = None, user_access_token: Optional[str] = None, access_token: Optional[str] = None, headers: Optional[Mapping[str, str]] = None) -> Any:
+        """List the authorized user's institutions
+
+        ``GET /gray/me/organizations; user token; scopes: me:organizations:readonly``
+        """
+        return self._call("listGrayMyOrganizations", "GET", "/gray/me/organizations", {}, query, None, ("user",), tenant_key=tenant_key, user_access_token=user_access_token, access_token=access_token, headers=headers)
+
+    def iter_list_gray_my_organizations(self, query: Optional[Dict[str, Any]] = None, *, tenant_key: Optional[str] = None, user_access_token: Optional[str] = None, access_token: Optional[str] = None, headers: Optional[Mapping[str, str]] = None) -> Iterator[Dict[str, Any]]:
+        """Every item of ``list_gray_my_organizations``, page after page (``page_size`` defaults to 100)."""
+        return self._iterate("listGrayMyOrganizations", "GET", "/gray/me/organizations", {}, query, ("user",), tenant_key=tenant_key, user_access_token=user_access_token, access_token=access_token, headers=headers)
+
+    def get_gray_my_teacher_certification(self, *, tenant_key: Optional[str] = None, user_access_token: Optional[str] = None, access_token: Optional[str] = None, headers: Optional[Mapping[str, str]] = None) -> Any:
+        """Get the authorized user's teacher certification and expiry date
+
+        ``GET /gray/me/teacher-certification; user token; scopes: me:teacher:certification:readonly``
+        """
+        return self._call("getGrayMyTeacherCertification", "GET", "/gray/me/teacher-certification", {}, None, None, ("user",), tenant_key=tenant_key, user_access_token=user_access_token, access_token=access_token, headers=headers)
